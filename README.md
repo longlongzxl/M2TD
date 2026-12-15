@@ -8,7 +8,7 @@
 ---
 
 <p align="center">
-  <img src="fig/overview.png" width="900">
+  <img src="fig/overview.png" width="900" alt="M2TD acquisition platforms, sensors, tunnel scenes and data layout for 12 sequences totaling 6.7 km">
 </p>
 
 <p align="center">
@@ -30,7 +30,7 @@
 
 **M2TD** is a **Multi-Sensor and Multi-Platform Tunnel Dataset** for benchmarking SLAM algorithms in long straight tunnels. The dataset is designed to evaluate localization and mapping robustness under persistent tunnel-specific degradation, including repetitive structures, weak visual texture, poor illumination, limited geometric diversity, and GNSS denial.
 
-M2TD contains **11 sequences** and **6.5 km** of trajectories collected in one unfinished subsea tunnel in **Qingdao, China**, and operational traffic tunnels in **Dalian, China**. The data were collected using three acquisition modes:
+M2TD contains **12 sequences** totaling **6.7 km**, collected in an unfinished subsea tunnel in **Qingdao, China**, and operational traffic tunnels in **Dalian, China**. The data were collected using three acquisition modes:
 
 - **UAV-based acquisition**
 - **Handheld acquisition**
@@ -60,11 +60,11 @@ M2TD is intended to support research on:
 
 ## Dataset Summary
 
-M2TD contains **11 tunnel sequences** with a total trajectory length of **6.5 km**. Sequence lengths are travel distances estimated from the original UWB ranges.
+The **12 sequences** cover **6.7 km** in total. Eleven were recorded in straight tunnels. The supplementary sequence `DL-GV-07` was recorded in a curved tunnel.
 
 The full dataset is distributed through external storage because ROS2 bag files are too large for direct GitHub hosting.
 
-| Sequence ID | Platform | Location | Length (m) | Duration (s) | Closed loop | Size | Download |
+| Sequence ID | Platform | Location | Trajectory length (m) | Recording duration (s) | Closed loop | Size | Download |
 | --- | --- | --- | ---: | ---: | :---: | ---: | :---: |
 | QD-UAV-01 | UAV | Qingdao | 287 | 174 | Yes | 893M | [Link](https://pan.baidu.com/s/1EiITCcblG6Ieo9OWy4_U_A?pwd=vb2j) |
 | QD-UAV-02 | UAV | Qingdao | 198 | 213 | Yes | 903M | [Link](https://pan.baidu.com/s/1xVGEnOOuXMi5ABN9-bQPFw?pwd=a4a5) |
@@ -77,6 +77,7 @@ The full dataset is distributed through external storage because ROS2 bag files 
 | DL-GV-04 | Ground vehicle | Dalian | 410 | 116 | No | 2.1G | [Link](https://pan.baidu.com/s/1RKtGQqij898BTMmNeuo90A?pwd=mucc) |
 | DL-GV-05 | Ground vehicle | Dalian | 1122 | 339 | No | 15.29G | [Link](https://pan.baidu.com/s/1-Uu8eGgQgceKAwfKo06ZZw?pwd=mth9) |
 | DL-GV-06 | Ground vehicle | Dalian | 512 | 98 | No | 1.72G | [Link](https://pan.baidu.com/s/1usjxaykVuC09chJc7Y8VKg?pwd=n434) |
+| DL-GV-07 | Ground vehicle | Dalian | 194 | 53 | No | 955M | [Link](https://pan.baidu.com/s/1M32F12HaDI33jCxX6g-oZA?pwd=nmfm) |
 
 Recommended mirror:
 
@@ -104,7 +105,7 @@ M2TD contains two types of tunnel environments.
 
 ### Qingdao unfinished subsea tunnel
 
-The Qingdao sequences were collected in an unfinished subsea tunnel without regular traffic infrastructure. This environment contains weak illumination, limited visual texture, and sparse structural cues, making it highly challenging for SLAM systems.
+The Qingdao sequences were collected in an unfinished subsea tunnel with low illumination, weak visual texture, and few structural cues. Relative to the initial direction of motion, the fixed UWB anchor was behind the starting point for the UAV and vehicle recordings and at the starting point for the handheld recording.
 
 Included sequences:
 
@@ -115,7 +116,7 @@ Included sequences:
 
 ### Dalian operational traffic tunnels
 
-The Dalian sequences were collected in operational traffic tunnels with standard infrastructure and lighting. These sequences include long straight tunnel segments and one-way traversals, which are useful for evaluating long-range drift accumulation. The longest sequence, DL-GV-02, extends to 1133 m.
+The Dalian sequences were collected in operational traffic tunnels with standard infrastructure and lighting. The fixed UWB anchor was ahead of the starting point in all Dalian recordings. The six one-way traversals from `DL-GV-01` to `DL-GV-06` cover nearly straight tunnels and support long-range drift evaluation. The longest, `DL-GV-02`, spans 1133 m. For comparison, `DL-GV-07` covers 194 m in a curved tunnel.
 
 Included sequences:
 
@@ -126,6 +127,7 @@ Included sequences:
 - `DL-GV-04`
 - `DL-GV-05`
 - `DL-GV-06`
+- `DL-GV-07`
 
 ---
 
@@ -135,9 +137,11 @@ Included sequences:
 | :-----------: | :----------------------: | :-------------------------------------------------------------------------: | :-------------: |
 | LiDAR       | Livox Mid-360          | FoV: 360° × 59°; range: 40 m                                           |          10 Hz |
 | LiDAR       | Livox Avia             | FoV: 70.4° × 77.2°; range: 450 m                                       |          10 Hz |
-| IMU         | ICM-40609-D / BMI088   | Built-in 6-axis MEMS IMUs in Livox LiDARs                                 |         200 Hz |
-| Camera      | Hikrobot MV-CU013-A0UC | Global-shutter RGB camera; 1280 × 1024 resolution; MVL-HF0628M-6MPE lens |          10 Hz |
-| UWB         | Nooploop LinkTrack P-B | Typical ranging accuracy: 0.1 m                                           |          50 Hz |
+| IMU         | ICM40609 / BMI088      | Built-in 6-axis MEMS IMUs in the Mid-360 and Avia, respectively | 200 Hz |
+| Camera      | Hikrobot MV-CU013-A0UC | Global-shutter RGB camera, 1280 × 1024 resolution, MVL-HF0628M-6MPE lens with 6 mm focal length | 10 Hz |
+| UWB         | Nooploop LinkTrack P-B | NAUWB01 (500 m nominal range, 0.112 m MAE)<br>NAUWB02 (650 m nominal range, 0.113 m MAE)<br>Manufacturer-specified accuracy of 0.1 m | 50 Hz |
+
+The UWB mean absolute errors (MAE) compare median ranges at eight stationary positions per antenna with total-station measurements. Both sequences over 1 km, `DL-GV-02` and `DL-GV-05`, used the NAUWB02 antenna.
 
 ### Platform-specific configuration
 
@@ -158,7 +162,7 @@ M2TD provides calibration files for multi-sensor fusion and benchmark evaluation
 - LiDAR-LiDAR extrinsic calibration: [Livox_automatic_calibration](https://github.com/Livox-SDK/Livox_automatic_calibration)
 - LiDAR-camera hardware synchronization: [LIV_handhold](https://github.com/xuankuzcr/LIV_handhold)
 
-The LiDAR, IMU, and camera streams are hardware-synchronized. UWB measurements are aligned to the other sensor streams through software-level temporal alignment.
+The LiDAR, IMU, and camera streams are hardware-synchronized. When the first UWB frame arrives, the host measures the offset between its clock and the UWB module's clock. It adds this fixed offset to subsequent UWB timestamps to align them with the other streams.
 
 ---
 
@@ -183,11 +187,11 @@ M2TD/
   ...
 ```
 
-For each sequence, the inner folder such as `DL_GV_01/` is the ROS2 bag directory. The `calibration.yaml` file stores the sensor calibration parameters, and `ground_truth.txt` stores the reference trajectory generated by LRAT.
+The inner folder (e.g., `DL_GV_01/`) contains the ROS2 bag. The file `calibration.yaml` stores the sensor calibration parameters. The LRAT reference trajectory labeled `reference_trajectory` in the overview figure is stored as `ground_truth.txt`.
 
 ### ROS2 topics
 
-Typical ROS2 topics include:
+The handheld and vehicle-mounted bags use the following topics. The Mid-360 IMU topic labeled `/livox/imu_mid360` in the overview figure is recorded as `/livox/imu_mid`.
 
 | Topic                  | Description                 |
 | :---------------------- | :--------------------------- |
@@ -198,7 +202,7 @@ Typical ROS2 topics include:
 | `/left_camera/image` | Monocular RGB image         |
 | `/uwb_tag`           | UWB ranging measurement     |
 
-Topic availability varies across platforms. For example, UAV sequences do not include the Livox Avia or camera streams.
+The UAV sequences use `/livox/lidar_192_168_144_132` and `/livox/imu_192_168_144_132` for the Mid-360 point cloud and IMU data, respectively, along with `/uwb_tag`. They have no Avia or camera streams.
 
 ---
 
