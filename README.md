@@ -8,7 +8,7 @@
 ---
 
 <p align="center">
-  <img src="fig/overview.png" width="900" alt="M2TD acquisition platforms, sensors, tunnel scenes and data layout for 12 sequences totaling 6.7 km">
+  <img src="fig/dataset_overview_r3.png" width="900" alt="M2TD acquisition platforms, sensors, tunnel scenes and data layout for 12 sequences totaling 6.7 km">
 </p>
 
 <p align="center">
